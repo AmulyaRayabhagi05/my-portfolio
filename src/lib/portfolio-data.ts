@@ -106,6 +106,38 @@ export const projects: Project[] = [
     external: "https://canva.link/ah0zdrxddyn1yth",
   },
   {
+    date: "Nov 2025",
+    name: "Build Your Ride",
+    tagline: "3D Toyota Configurator, HackUTD 25 (Toyota Track)",
+    tags: ["Nuxt.js", "TresJS", "Blender", "MongoDB", "ElevenLabs"],
+    bullets: [
+      "Turned car customization into a real-time 3D experience, rendering Blender assets with TresJS inside Nuxt.js.",
+      "Built a MongoDB-backed recommendation engine that matches a user's dream build to a real Toyota model.",
+      "Integrated an ElevenLabs AI voice agent to guide users through the build.",
+    ],
+  },
+  {
+    date: "Jun 2025 — Aug 2025",
+    name: "Scene Detection",
+    tagline: "CNN Image Classifier Built from Scratch",
+    tags: ["PyTorch", "CNN", "SGD", "Computer Vision"],
+    bullets: [
+      "Architected a CNN from the ground up in PyTorch with ReLU activation, 2x2 max pooling and a Softmax output layer for multi-class classification.",
+      "Trained and tuned it on a 10,000-image RGB dataset with Stochastic Gradient Descent.",
+    ],
+  },
+  {
+    date: "Mar 2025 — May 2025",
+    name: "AutoSave",
+    tagline: "FinTech App for Gig Economy Drivers",
+    tags: ["React Native", "PyTorch", "FastAPI", "Node.js"],
+    bullets: [
+      "Mobile app in React Native that helps Uber and Lyft drivers budget, track expenses and manage savings.",
+      "PyTorch-powered map of high-demand \"hot zones\" showing drivers where they can earn more.",
+      "Backend services built with FastAPI and Node.js.",
+    ],
+  },
+  {
     date: "Aug 2024 — Dec 2024",
     name: "Rainbow Roundup",
     tagline: "Events Calendar PWA",
@@ -117,6 +149,17 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/AmulyaRayabhagi05/Rainbow-Roundup-Calendar-Event-App",
     external: "https://docs.google.com/document/d/1qpb8pybP9ZniA3UOQkhhlsyE5MkxmlQh5KR03fJ8z08/edit?usp=sharing",
+  },
+  {
+    date: "Aug 2023 — Dec 2023",
+    name: "Forensic Sight",
+    tagline: "Real-Time Forensic Evidence Detection",
+    tags: ["YOLOv7", "OpenCV", "NumPy", "Computer Vision"],
+    bullets: [
+      "Real-time forensic object detection with YOLOv7 on 900+ augmented images across diverse crime scene environments.",
+      "Reached 70.27% mAP@0.5 with 81.33% precision and 64.09% recall.",
+      "Automated OpenCV + NumPy preprocessing pipeline augmenting 300+ images to improve model robustness.",
+    ],
   },
 ];
 
@@ -131,7 +174,7 @@ export const skills = [
   },
   {
     group: "Data Analytics & Big Data",
-    items: ["PySpark", "Apache Spark", "Hadoop", "HDFS", "MapReduce", "Hive", "Data Mining", "Distributed Systems", "Predictive Modeling"],
+    items: ["PySpark", "Apache Spark", "Hadoop", "HDFS", "MapReduce", "Hive", "Data Mining", "Distributed Systems", "Predictive Modeling", "Clustering", "Random Forests"],
   },
   {
     group: "Tools & Infrastructure",
@@ -140,8 +183,10 @@ export const skills = [
 ];
 
 export const certifications = [
+  { name: "Microsoft Azure Essentials Professional Certificate", issuer: "Microsoft & LinkedIn", year: "2026" },
+  { name: "TAIRI: Machine Learning and AI Methods for Research", issuer: "UT Dallas", year: "2026" },
   { name: "Docker Foundations Professional Certificate", issuer: "Docker Inc.", year: "2026" },
-  { name: "Honors Dean's List", issuer: "UT Dallas", year: "B.S. Computer Science" },
+  { name: "Dean's List — Fall 2023", issuer: "UT Dallas", year: "2023" },
   { name: "Collegium V Honors", issuer: "UT Dallas", year: "2023 — 2026" },
   { name: "Cum Laude Latin Honors", issuer: "UT Dallas", year: "2026" },
 ];

@@ -1,8 +1,8 @@
 import { skills, certifications } from "@/lib/portfolio-data";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-import { Award, BadgeCheck, GraduationCap, Medal } from "lucide-react";
+import { Award, BadgeCheck, BrainCircuit, Cloud, GraduationCap, Medal } from "lucide-react";
 
-const certIcons = [BadgeCheck, Medal, Award, GraduationCap];
+const certIcons = [Cloud, BrainCircuit, BadgeCheck, Medal, Award, GraduationCap];
 
 export function Skills() {
   return (
@@ -54,7 +54,7 @@ export function Skills() {
         <Reveal>
           <div className="mt-10">
             <h3 className="font-display text-2xl">Certifications & Honors</h3>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {certifications.map((c, i) => {
                 const Icon = certIcons[i] ?? Award;
                 return (
