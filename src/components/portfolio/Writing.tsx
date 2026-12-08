@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import { Clock, X } from "lucide-react";
-import { articles } from "@/lib/portfolio-data";
+import { ArrowUpRight, Clock, X } from "lucide-react";
+import { articles, substackProfileUrl } from "@/lib/portfolio-data";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { ArticleVisual } from "./ArticleVisuals";
 
@@ -16,13 +16,25 @@ export function Writing() {
     <section id="writing" className="py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
-          <div className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            writing & research
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <div className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+                writing & research
+              </div>
+              <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] md:text-5xl">
+                Notes from the math beneath the models —{" "}
+                <span style={{ color: "var(--tan)" }}>plain English, real equations</span>.
+              </h2>
+            </div>
+            <a
+              href={substackProfileUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium transition-all hover:-translate-y-0.5 hover:bg-secondary"
+            >
+              All posts on Substack <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] md:text-5xl">
-            Notes from the math beneath the models —{" "}
-            <span style={{ color: "var(--tan)" }}>plain English, real equations</span>.
-          </h2>
         </Reveal>
 
         <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
@@ -113,6 +125,17 @@ export function Writing() {
                   >
                     {open.body}
                   </ReactMarkdown>
+                </div>
+                <div className="mt-8 border-t border-border pt-6">
+                  <a
+                    href={open.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-all hover:-translate-y-0.5"
+                    style={{ backgroundColor: "var(--slate-ink)", color: "var(--cream)" }}
+                  >
+                    Read the full post on Substack <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </motion.div>

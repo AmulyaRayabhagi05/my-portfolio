@@ -6,7 +6,7 @@ import resumeUrl from "@/assets/resume.pdf";
 import { Reveal } from "./Reveal";
 
 export function ResumeViewer() {
-  const [track, setTrack] = useState<Track>("swe");
+  const [track, setTrack] = useState<Track>("aiml");
   const [zoom, setZoom] = useState(1);
   const t = tracks[track];
 
@@ -43,7 +43,7 @@ export function ResumeViewer() {
                     layoutId="track-pill"
                     className="absolute inset-0 rounded-full"
                     style={{
-                      backgroundColor: key === "cyber" ? "var(--olive)" : "var(--slate-ink)",
+                      backgroundColor: key === "data" ? "var(--olive)" : "var(--slate-ink)",
                     }}
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
