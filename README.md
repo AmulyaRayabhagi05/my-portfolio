@@ -4,6 +4,7 @@ This is my personal portfolio website. It is designed to showcase my projects, e
 
 ## What It Includes
 
+- An opening 3D film (three.js) that plays before the site and can be scrolled, dragged or skipped
 - A landing page with a hero section and navigation
 - Dedicated sections for experience, projects, skills, writing, resume, and contact
 - Reusable UI primitives for building consistent sections and interactions
@@ -103,9 +104,13 @@ This serves the production build locally so you can verify the final output befo
 
 - `src/components/portfolio` contains the portfolio sections such as hero, projects, skills, writing, resume, contact, and footer
 - `src/components/ui` contains shared UI building blocks
+- `src/film` contains the opening film: `wall.js` (ring and wall of screens), `avenue.js` (the walk past each project), `player.js` (playback and controls) and `data.js` (its text)
+- `public/film` contains the film's images and character model
 - `src/lib` contains shared utilities, portfolio data, and supporting helpers
 - `src/routes` contains the TanStack Router routes for the app
 
 ## Notes
 
 This project is set up as a modern portfolio app with a strong focus on performance, reusable components, and clean presentation.
+
+The film's character is based on [ZELINNE // The Olive Night Muse](https://sketchfab.com/3d-models/zelinne-the-olive-night-muse-3a4f836736c84a03bc1ce8e8d705d076) by Atahan3D, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the outfit changed and the model simplified.

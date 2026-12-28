@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Film, FilmCredit } from "@/components/portfolio/Film";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { ResumeViewer } from "@/components/portfolio/ResumeViewer";
@@ -33,17 +34,22 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <main className="min-h-screen">
-      <Nav />
-      <Hero />
-      <Experience />
-      <Projects />
-      <Skills />
-      <ResumeViewer />
-      <Writing />
-      <Contact />
-      <Footer />
-
-    </main>
+    <>
+      <Film />
+      <div id="site">
+        <main className="min-h-screen">
+          <Nav />
+          <Hero />
+          <Experience />
+          <Projects />
+          <Skills />
+          <ResumeViewer />
+          <Writing />
+          <Contact />
+          <Footer />
+        </main>
+      </div>
+      <FilmCredit />
+    </>
   );
 }
