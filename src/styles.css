@@ -2,6 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "katex/dist/katex.min.css";
+@import "./film/film.css";
 
 @custom-variant dark (&:is(.dark *));
 
