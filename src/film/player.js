@@ -1,6 +1,7 @@
 import { asset } from "./assets.js";
 import { makeFilm } from "./avenue.js";
 import { A, P } from "./data.js";
+import { makeMusic } from "./music.js";
 import { makeIntro } from "./wall.js";
 
 const $ = (s) => document.querySelector(s);
@@ -246,58 +247,26 @@ export function startFilm() {
       mx = my = 0;
     });
 
-  /* sound, off until asked for: soft chords, and a note for each project */
-  let ac = null,
-    out = null,
-    lastCh = -1;
-  function tone(f, t, d, v, type = "sine") {
-    const o = ac.createOscillator(),
-      g = ac.createGain();
-    o.type = type;
-    o.frequency.value = f;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(v, t + d * 0.2);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g).connect(out);
-    o.start(t);
-    o.stop(t + d + 0.05);
-  }
-  function chime(i) {
-    if (!ac || ac.state !== "running") return;
-    const f = [392, 440, 493.9, 587.3, 659.3, 784, 880, 987.8][i % 8];
-    tone(f, ac.currentTime, 1.6, 0.12);
-    tone(f * 2, ac.currentTime + 0.09, 1.3, 0.05);
-  }
-  let pad = 0;
-  function sound() {
-    if (!ac || ac.state !== "running") return;
-    const t = ac.currentTime;
-    if (t > pad) {
-      pad = t + 5.2;
-      const c = [
-        [196, 246.9, 293.7],
-        [164.8, 196, 246.9],
-        [130.8, 164.8, 196],
-        [146.8, 185, 220],
-      ][((t / 5.2) | 0) % 4];
-      for (const f of c) tone(f, t, 7, 0.05, "triangle");
-    }
-  }
-  $("#snd").innerHTML = ic.off;
-  $("#snd").onclick = async () => {
-    const on = $("#snd").getAttribute("aria-pressed") !== "true";
-    try {
-      if (!ac) {
-        ac = new AudioContext();
-        out = ac.createGain();
-        out.gain.value = 0.8;
-        out.connect(ac.destination);
-      }
-      await (on ? ac.resume() : ac.suspend());
-      $("#snd").setAttribute("aria-pressed", on);
-      $("#snd").innerHTML = on ? ic.on : ic.off;
-    } catch {}
+  /* sound, off until asked for */
+  const music = makeMusic(),
+    snd = $("#snd");
+  let lastCh = -1;
+  const label = (on) => {
+    snd.setAttribute("aria-pressed", on);
+    snd.innerHTML = (on ? ic.on : ic.off) + '<span id="sm">Music</span>';
   };
+  label(false);
+  snd.onclick = () => {
+    const on = snd.getAttribute("aria-pressed") !== "true";
+    label(on);
+    music.set(on).catch((e) => {
+      console.warn("The music could not start", e);
+      label(false);
+    });
+  };
+  document.addEventListener("visibilitychange", () => document.hidden && music.away(), {
+    signal: sig,
+  });
 
   function show(u) {
     let k = 0;
@@ -318,7 +287,7 @@ export function startFilm() {
       );
       if (f > 0.6 && i !== lastCh) {
         lastCh = i;
-        if (i > 3) chime(i - 4);
+        if (i > 3) music.sparkle(i);
       }
     });
     $("#shade").style.opacity = k;
@@ -335,7 +304,7 @@ export function startFilm() {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     document.documentElement.classList.toggle("after-film", scrollY >= stage.offsetHeight - 80);
-    if (scrollY > stage.offsetHeight || document.hidden) return;
+    if (scrollY > stage.offsetHeight || document.hidden) return music.away();
     if (playing) {
       const v = want();
       if (Math.abs(scrollY - set) > 2) wait(500);
@@ -354,11 +323,12 @@ export function startFilm() {
     if (Math.abs(w - u) > 0.25) u = w;
     if (!down && (playing ? now > hold : Math.abs(w - u) > 0.0004)) yaw *= Math.exp(-dt * 2.2);
     if (film) {
+      const beat = still.matches ? 0 : music.pulse();
       if (u < V0) {
         film.R.setViewport(0, 0, pin.clientWidth, pin.clientHeight);
-        intro.draw(u / V0, (now - t0) / 1000, mx, my, still.matches, yaw);
-      } else film.draw((u - V0) / (1 - V0), now / 1000, mx, my, still.matches, yaw);
-      sound();
+        intro.draw(u / V0, (now - t0) / 1000, mx, my, still.matches, yaw, beat);
+      } else film.draw((u - V0) / (1 - V0), now / 1000, mx, my, still.matches, yaw, beat);
+      music.follow(u, playing || down || Math.abs(w - u) > 0.0004);
       if (frames < 90 && ++frames > 20) {
         slow += dt;
         if (frames === 90 && slow / 70 > 0.03) film.slower();
@@ -389,6 +359,7 @@ export function startFilm() {
 
   return () => {
     ending.abort();
+    music.close();
     film?.R.dispose();
   };
 }

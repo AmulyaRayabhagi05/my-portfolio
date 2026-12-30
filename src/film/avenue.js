@@ -1,6 +1,7 @@
 /* The film: one continuous 3D walk. u runs 0..1 and is driven by scroll position. */
 import * as T from "three";
 import { loadCharacter } from "./character.js";
+import { makeLife } from "./life.js";
 import { NAME_PATH } from "./name-path.js";
 
 export const makeFilm = (canvas, opt) => {
@@ -18,7 +19,7 @@ export const makeFilm = (canvas, opt) => {
   R.shadowMap.type = T.PCFSoftShadowMap;
   const S = new T.Scene(),
     cam = new T.PerspectiveCamera(34, 1, 0.3, 900);
-  S.fog = new T.Fog("#e6e3dc", 70, 420);
+  S.fog = new T.Fog("#e6e3dc", 70, 760);
   const hemi = new T.HemisphereLight("#ffffff", "#9fb0c0", 1.8),
     sun = new T.DirectionalLight("#f9f1e6", 2.4);
   sun.castShadow = true;
@@ -273,6 +274,15 @@ export const makeFilm = (canvas, opt) => {
   trunk.translate(0, 5, 0);
   const treeG = merge([[trunk, () => bark], ...blobs]),
     treeM = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+  // one tree in four has turned tan
+  const tan = [C("#a87840"), C("#ecd0a8")],
+    tanG = merge([
+      [trunk, () => bark],
+      ...blobs.map(([g]) => [
+        g,
+        (h, ny) => tan[0].clone().lerp(tan[1], cl((h - 8) / 13) * 0.7 + cl(ny) * 0.3),
+      ]),
+    ]);
   {
     const inner = [],
       outer = [],
@@ -282,8 +292,8 @@ export const makeFilm = (canvas, opt) => {
         inner.push([d * 17.5, -16 - i * 12.6]);
         outer.push([d * 31, -9 - i * 12.6]);
       }
-    const put = (list, sh) => {
-      const I = new T.InstancedMesh(treeG, treeM, list.length);
+    const put = (list, sh, geo) => {
+      const I = new T.InstancedMesh(geo, treeM, list.length);
       list.forEach(([x, z], i) => {
         q.position.set(x + (rnd() - 0.5), 0, z + (rnd() - 0.5) * 1.6);
         q.rotation.y = rnd() * 6;
@@ -296,9 +306,11 @@ export const makeFilm = (canvas, opt) => {
       I.frustumCulled = false;
       return I;
     };
-    const a = put(inner, true);
-    both(a);
-    up.add(put(outer, false));
+    const turned = (_, i) => [1, 6, 11, 12].includes(i % 16),
+      not = (f) => (x, i) => !f(x, i);
+    both(put(inner.filter(not(turned)), true, treeG));
+    both(put(inner.filter(turned), true, tanG));
+    up.add(put(outer.filter(not(turned)), false, treeG), put(outer.filter(turned), false, tanG));
   }
 
   /* lamps */
@@ -810,8 +822,8 @@ export const makeFilm = (canvas, opt) => {
       const s = i % 2 ? 1 : -1,
         d = tall ? 23 : 15.5;
       K.push(
-        [uz(i) - 0.018, s * -3.6, 5.6, Z(i) + d + 1.5, 0.4, 3.2, Z(i)],
-        [uz(i) + 0.02, s * 1.2, 5, Z(i) + d - 1.5, 0.4, 3.2, Z(i)],
+        [uz(i) - 0.022, s * (tall ? -4 : -5.4), 6.6, Z(i) + d + 2, 0.4, 3.1, Z(i)],
+        [uz(i) + 0.024, s * 2.6, 4.4, Z(i) + d - 1.2, 0.4, 3.3, Z(i)],
       );
     }
     const z = Z(6);
@@ -852,7 +864,8 @@ export const makeFilm = (canvas, opt) => {
       );
     });
   }
-  const END = Z(6) - 60;
+  const END = Z(6) - 60,
+    alive = makeLife({ S, both, glowT, small, Z, END, L });
   last.position.z = lastRing.position.z = END;
   /* the same person again, sitting on top of the name on the last island */
   const who = grp();
@@ -927,7 +940,7 @@ export const makeFilm = (canvas, opt) => {
       }
       return null;
     },
-    draw(u, t, mx, my, still, yaw = 0) {
+    draw(u, t, mx, my, still, yaw = 0, beat = 0) {
       if (!W || !H) return;
       const dawn = ss(0.9, 0.985, u),
         n = ss(0.3, 0.7, u) - 0.72 * dawn,
@@ -944,6 +957,8 @@ export const makeFilm = (canvas, opt) => {
       look.set(c[3], c[4], c[5]);
       cam.lookAt(look);
       if (yaw) cam.rotateOnWorldAxis(cam.up, yaw);
+      // lean into the turns
+      cam.rotateZ(cl((shot(u + 0.004)[0] - shot(u - 0.004)[0]) * -0.035, -0.05, 0.05) * d);
       const side = tall ? 0 : ss(0.11, 0.16, u) * 0.15 * (1 - ss(0.88, 0.95, u)),
         low = tall ? 0.1 + 0.07 * ss(0.1, 0.15, u) - 0.07 * ss(0.9, 0.96, u) : 0;
       cam.setViewOffset(W, H, -side * W, low * H, W, H);
@@ -995,7 +1010,7 @@ export const makeFilm = (canvas, opt) => {
       {
         const e = u > 0.8;
         name.position.set(e ? last.position.x : 0, e ? 0.35 : 1.62, e ? END : -1);
-        name.scale.setScalar(e ? (tall ? 0.0125 : 0.0165) : NS);
+        name.scale.setScalar((e ? (tall ? 0.0125 : 0.0165) : NS) * (e ? 1 : 1 + beat * 0.012));
         ledge.visible = !e;
         who.visible = e && !!life;
         who.scale.setScalar(tall ? 1.1 : 1.2);
@@ -1009,13 +1024,23 @@ export const makeFilm = (canvas, opt) => {
       // projects rise as she reaches them
       sets.forEach((g, i) => {
         const k = ss(uz(i) - 0.07, uz(i) - 0.025, u),
-          e = k < 1 ? k * (1 + 0.18 * Math.sin(k * Math.PI)) : 1;
+          e = (k < 1 ? k * (1 + 0.18 * Math.sin(k * Math.PI)) : 1) * (1 + beat * 0.022);
         g.children[2].scale.setScalar(Math.max(0.001, e));
         down.children
           .find((o) => o.userData.i === i)
           ?.children[2].scale.setScalar(Math.max(0.001, e));
         g.children[2].rotation.y = 0;
         if (Math.abs(u - uz(i)) < 0.13) tick[i](cl((u - uz(i) + 0.045) / 0.07), still ? 2 : t);
+      });
+      alive.update({
+        u,
+        t: still ? 2 : t,
+        night,
+        dawn,
+        cam,
+        move: d,
+        size: (H * dpr) / (2 * Math.tan((cam.fov * Math.PI) / 360)),
+        beat,
       });
       R.render(S, cam);
     },

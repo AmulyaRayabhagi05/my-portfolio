@@ -391,7 +391,7 @@ dialog .l button {
   color: var(--ink);
 }
 #stage #top a {
-  background: #fff;
+  background: #f7f4ee;
   border-radius: 99px;
   padding: 0 18px 0 4px;
   text-decoration: none;
@@ -409,8 +409,17 @@ dialog .l button {
   height: 36px;
   border-radius: 50%;
   text-align: center;
-  background: var(--ink);
-  color: #fff;
+  background: #3e5974;
+  color: #eeeae2;
+}
+/* the name looks the same here as in the site's own menu */
+#stage #again {
+  font:
+    500 18px/28px Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  color: #3a3a39;
 }
 #stage #top .s {
   padding: 0 18px;
@@ -464,7 +473,8 @@ dialog .l button {
   .cap .n b {
     font-size: 29px;
   }
-  #sw {
+  #sw,
+  #sm {
     display: none;
   }
 }

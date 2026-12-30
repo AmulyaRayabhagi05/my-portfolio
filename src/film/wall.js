@@ -270,6 +270,28 @@ export const makeIntro = (R, items) => {
       key.intensity = 75;
     })
     .catch((e) => console.warn("Character did not load", e));
+  /* footlights around the wall, lit one after another */
+  const FOOT = 90,
+    footC = C("#ca8c4a"),
+    foot = new T.InstancedMesh(
+      new T.SphereGeometry(0.17, 12, 8),
+      new T.MeshBasicMaterial({ color: "#fff" }),
+      FOOT,
+    );
+  {
+    const o = new T.Object3D();
+    for (let i = 0; i < FOOT; i++) {
+      const a = (i / FOOT) * Math.PI * 2,
+        x = Math.sin(a) * 23.6,
+        z = Math.cos(a) * 23.6;
+      o.position.set(x, h2(x, z) + 0.3, Q + z);
+      o.updateMatrix();
+      foot.setMatrixAt(i, o.matrix);
+      foot.setColorAt(i, footC);
+    }
+  }
+  foot.frustumCulled = false;
+  S.add(foot);
   const dust = (() => {
     const P = [];
     for (let i = 0; i < 260; i++)
@@ -326,7 +348,7 @@ export const makeIntro = (R, items) => {
       const h = r.intersectObjects(hits)[0];
       return h ? h.object.userData.i : null;
     },
-    draw(v, t, mx, my, still, yaw = 0) {
+    draw(v, t, mx, my, still, yaw = 0, beat = 0) {
       let i = 0;
       while (i < K.length - 2 && v > K[i + 1][0]) i++;
       const a = K[Math.max(0, i - 1)],
@@ -347,6 +369,11 @@ export const makeIntro = (R, items) => {
           (q3 - q2) * m2
         );
       };
+      // a soft wave of light runs over the screens, and they brighten on the beat
+      mats.forEach((m, i) => {
+        const lit = 0.84 + 0.16 * Math.sin((still ? 0 : t) * 1.5 - i * 0.7) + beat * 0.14;
+        m.color.setScalar(lerp(lit, 1, ss(0.8, 0.95, v)));
+      });
       const push = ss(0.8, 0.95, v),
         free = 1 - push;
       cam.position.set(mx * 1.2 * free, at(1) - my * 0.5 * free, at(2));
@@ -385,7 +412,13 @@ export const makeIntro = (R, items) => {
         life.nod.value += (my * 0.12 - life.nod.value) * k;
         life.breath.value = still ? 0 : Math.sin(t * 1.7);
       }
-      hero.visible = v > 0.3;
+      hero.visible = foot.visible = v > 0.3;
+      for (let i = 0; i < FOOT; i++) {
+        const run = still ? 0 : Math.max(0, Math.sin(t * 2 - (i / FOOT) * Math.PI * 6)) ** 4;
+        foot.setColorAt(i, footC.set("#ca8c4a").multiplyScalar(0.55 + run * 0.9 + beat * 0.5));
+      }
+      foot.instanceColor.needsUpdate = true;
+      halo.scale.setScalar(8 + beat * 1.6);
       const o = 1 - ss(0.8, 0.88, v);
       orb.material.transparent = true;
       orb.material.opacity = o;
