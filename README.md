@@ -104,7 +104,7 @@ This serves the production build locally so you can verify the final output befo
 
 - `src/components/portfolio` contains the portfolio sections such as hero, projects, skills, writing, resume, contact, and footer
 - `src/components/ui` contains shared UI building blocks
-- `src/film` contains the opening film: `wall.js` (ring and wall of screens), `avenue.js` (the walk past each project), `player.js` (playback and controls) and `data.js` (its text)
+- `src/film` contains the opening film: `wall.js` (ring and wall of screens), `avenue.js` (the walk past each project), `life.js` (fountains, garlands, balloons and everything else that moves around it), `music.js` (the soundtrack, generated in the browser), `player.js` (playback and controls) and `data.js` (its text)
 - `public/film` contains the film's images and character model
 - `src/lib` contains shared utilities, portfolio data, and supporting helpers
 - `src/routes` contains the TanStack Router routes for the app

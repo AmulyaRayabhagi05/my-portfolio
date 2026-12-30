@@ -40,7 +40,7 @@ export function Nav() {
           >
             a.
           </span>
-          <span className="font-display text-lg font-medium tracking-tight">amulya rayabhagi</span>
+          <span className="font-display text-lg font-medium tracking-tight">Amulya Rayabhagi</span>
         </a>
 
         <nav className="hidden items-center gap-1 lg:flex">
